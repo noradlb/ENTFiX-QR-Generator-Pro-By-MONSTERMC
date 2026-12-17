@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="مولد أكواد QR احترافي: روابط، واتساب، واي فاي، بطاقات تعريف، رسائل، مواقع وأحداث — مع تحكم كامل في التصميم والشعار." />
+  <meta name="theme-color" content="#1D3F8B" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D3F8B'/%3E%3Cpath fill='%23fff' d='M6 6h8v8H6zM18 6h8v8h-8zM6 18h8v8H6z'/%3E%3Cpath fill='%231D3F8B' d='M9 9h2v2H9zM21 9h2v2h-2zM9 21h2v2H9z'/%3E%3Cpath fill='%2325D366' d='M18 18h3v3h-3zM23 23h3v3h-3zM23 18h3v3h-3zM18 23h3v3h-3z'/%3E%3C/svg%3E" />
+  <title>ENTFiX QR Generator Pro - مولد الأكواد الذكي</title>
+
+  <!-- External libraries (pinned versions) -->
+  <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container fade-in">
+    <!-- Header -->
+    <header class="header">
+      <h1><i class="fas fa-qrcode"></i> ENTFiX QR Generator Pro</h1>
+      <p>مولد أكواد QR احترافي مع تحكم كامل في التصميم والمحتوى الذكي</p>
+    </header>
+
+    <main class="main-content">
+      <!-- Controls Panel -->
+      <section class="controls-panel" aria-label="الإعدادات">
+
+        <!-- Content type -->
+        <div class="control-group">
+          <h3><i class="fas fa-layer-group"></i> نوع المحتوى</h3>
+          <div class="content-type-grid" role="group" aria-label="نوع المحتوى">
+            <button type="button" class="content-type-btn active" data-type="url" aria-pressed="true">
+              <i class="fas fa-link"></i><span>رابط موقع</span>
+            </button>
+            <button type="button" class="content-type-btn" data-type="whatsapp" aria-pressed="false">
+              <i class="fab fa-whatsapp"></i><span>واتساب</span>
+            </button>
+            <button type="button" class="content-type-btn" data-type="wifi" aria-pressed="false">
+              <i class="fas fa-wifi"></i><span>واي فاي</span>
+            </button>
+            <button type="button" class="content-type-btn" data-type="contact" aria-pressed="false">
+              <i class="fas fa-address-card"></i><span>بطاقة تعريف</span>
+            </button>
+            <button type="button" class="content-type-btn" data-type="sms" aria-pressed="false">
+              <i class="fas fa-comment-sms"></i><span>رسالة نصية</span>
+            </button>
+            <button type="button" class="content-type-btn" data-type="email" aria-pressed="false">
+              <i class="fas fa-envelope"></i><span>إيميل</span>
+            </button>
+            <button type="button" class="content-type-btn" data-type="location" aria-pressed="false">
+              <i class="fas fa-location-dot"></i><span>موقع GPS</span>
+            </button>
+            <button type="button" class="content-type-btn" data-type="app" aria-pressed="false">
+              <i class="fas fa-mobile-screen"></i><span>تطبيق</span>
+            </button>
+            <button type="button" class="content-type-btn" data-type="calendar" aria-pressed="false">
+              <i class="fas fa-calendar-days"></i><span>حدث</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Content forms -->
+        <div id="content-forms">
+
+          <!-- URL -->
+          <div class="content-form active" id="url-form">
+            <div class="control-group">
+              <h3><i class="fas fa-link"></i> رابط الموقع</h3>
+              <div class="form-row">
+                <label for="url-input">الرابط:</label>
+                <input type="url" id="url-input" dir="ltr" placeholder="https://example.com" autocomplete="url" />
+              </div>
+            </div>
+          </div>
+
+          <!-- WhatsApp -->
+          <div class="content-form" id="whatsapp-form">
+            <div class="control-group">
+              <h3><i class="fab fa-whatsapp"></i> واتساب</h3>
+              <div class="form-row">
+                <label for="whatsapp-phone">رقم الهاتف (مع رمز الدولة):</label>
+                <input type="tel" id="whatsapp-phone" dir="ltr" placeholder="+49 123 4567890" autocomplete="tel" />
+              </div>
+              <div class="form-row">
+                <label for="whatsapp-message">رسالة (اختياري):</label>
+                <textarea id="whatsapp-message" rows="3" placeholder="اكتب رسالة جاهزة..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- WiFi -->
+          <div class="content-form" id="wifi-form">
+            <div class="control-group">
+              <h3><i class="fas fa-wifi"></i> شبكة واي فاي</h3>
+              <div class="form-row">
+                <label for="wifi-ssid">اسم الشبكة (SSID):</label>
+                <input type="text" id="wifi-ssid" placeholder="اسم شبكة الواي فاي" autocomplete="off" />
+              </div>
+              <div class="form-row">
+                <label for="wifi-security">نوع الحماية:</label>
+                <select id="wifi-security">
+                  <option value="WPA">WPA / WPA2 / WPA3</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">بدون حماية</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="wifi-password">كلمة المرور:</label>
+                <div class="input-with-button">
+                  <input type="password" id="wifi-password" dir="ltr" placeholder="كلمة مرور الشبكة" autocomplete="off" />
+                  <button type="button" class="toggle-password" data-toggle-password="wifi-password" aria-label="إظهار كلمة المرور">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="form-row">
+                <label class="checkbox-container" for="wifi-hidden">
+                  <input type="checkbox" id="wifi-hidden" />
+                  <span>شبكة مخفية</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div class="content-form" id="contact-form">
+            <div class="control-group">
+              <h3><i class="fas fa-address-card"></i> بطاقة التعريف</h3>
+              <div class="form-row">
+                <label for="contact-firstname">الاسم الأول:</label>
+                <input type="text" id="contact-firstname" placeholder="الاسم الأول" autocomplete="given-name" />
+              </div>
+              <div class="form-row">
+                <label for="contact-lastname">اسم العائلة:</label>
+                <input type="text" id="contact-lastname" placeholder="اسم العائلة" autocomplete="family-name" />
+              </div>
+              <div class="form-row">
+                <label for="contact-organization">الشركة / المنظمة:</label>
+                <input type="text" id="contact-organization" placeholder="اسم الشركة" autocomplete="organization" />
+              </div>
+              <div class="form-row">
+                <label for="contact-title">المسمى الوظيفي:</label>
+                <input type="text" id="contact-title" placeholder="مثال: مدير المبيعات" autocomplete="organization-title" />
+              </div>
+              <div class="form-row">
+                <label for="contact-phone">رقم الهاتف:</label>
+                <input type="tel" id="contact-phone" dir="ltr" placeholder="+49 123 456 789" autocomplete="tel" />
+              </div>
+              <div class="form-row">
+                <label for="contact-email">البريد الإلكتروني:</label>
+                <input type="email" id="contact-email" dir="ltr" placeholder="email@example.com" autocomplete="email" />
+              </div>
+              <div class="form-row">
+                <label for="contact-website">الموقع الإلكتروني:</label>
+                <input type="url" id="contact-website" dir="ltr" placeholder="https://website.com" autocomplete="url" />
+              </div>
+              <div class="form-row">
+                <label for="contact-address">العنوان:</label>
+                <textarea id="contact-address" placeholder="العنوان الكامل" rows="3" autocomplete="street-address"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- SMS -->
+          <div class="content-form" id="sms-form">
+            <div class="control-group">
+              <h3><i class="fas fa-comment-sms"></i> رسالة نصية</h3>
+              <div class="form-row">
+                <label for="sms-phone">رقم الهاتف:</label>
+                <input type="tel" id="sms-phone" dir="ltr" placeholder="+49 123 456 789" autocomplete="tel" />
+              </div>
+              <div class="form-row">
+                <label for="sms-message">نص الرسالة:</label>
+                <textarea id="sms-message" placeholder="اكتب رسالتك هنا..." rows="4"></textarea>
+              </div>
+              <div class="char-counter" id="sms-counter" aria-live="polite">0/160 حرف</div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="content-form" id="email-form">
+            <div class="control-group">
+              <h3><i class="fas fa-envelope"></i> بريد إلكتروني</h3>
+              <div class="form-row">
+                <label for="email-to">البريد الإلكتروني:</label>
+                <input type="email" id="email-to" dir="ltr" placeholder="recipient@example.com" autocomplete="email" />
+              </div>
+              <div class="form-row">
+                <label for="email-subject">الموضوع:</label>
+                <input type="text" id="email-subject" placeholder="موضوع الرسالة" />
+              </div>
+              <div class="form-row">
+                <label for="email-body">محتوى الرسالة:</label>
+                <textarea id="email-body" placeholder="اكتب محتوى الرسالة هنا..." rows="5"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location -->
+          <div class="content-form" id="location-form">
+            <div class="control-group">
+              <h3><i class="fas fa-location-dot"></i> موقع جغرافي</h3>
+              <div class="form-row">
+                <label for="location-lat">خط العرض (Latitude):</label>
+                <input type="number" id="location-lat" dir="ltr" placeholder="47.7511" step="any" min="-90" max="90" />
+              </div>
+              <div class="form-row">
+                <label for="location-lng">خط الطول (Longitude):</label>
+                <input type="number" id="location-lng" dir="ltr" placeholder="7.5911" step="any" min="-180" max="180" />
+              </div>
+              <div class="form-row">
+                <label for="location-name">اسم المكان:</label>
+                <input type="text" id="location-name" placeholder="اسم المكان (اختياري)" />
+              </div>
+              <div class="form-row">
+                <label for="location-format">صيغة الكود:</label>
+                <select id="location-format">
+                  <option value="maps">رابط خرائط Google (يعمل على كل الأجهزة)</option>
+                  <option value="geo">geo: (أندرويد فقط)</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-secondary btn-block" id="get-location-btn">
+                <i class="fas fa-crosshairs"></i> استخدام موقعي الحالي
+              </button>
+            </div>
+          </div>
+
+          <!-- App -->
+          <div class="content-form" id="app-form">
+            <div class="control-group">
+              <h3><i class="fas fa-mobile-screen"></i> تطبيق للتحميل</h3>
+              <div class="form-row">
+                <label for="app-store">المتجر:</label>
+                <select id="app-store">
+                  <option value="android">Google Play Store</option>
+                  <option value="ios">Apple App Store</option>
+                  <option value="windows">Microsoft Store</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="app-id">معرف التطبيق:</label>
+                <input type="text" id="app-id" dir="ltr" placeholder="com.example.app" />
+              </div>
+              <div class="form-row">
+                <label for="app-url">أو رابط مباشر:</label>
+                <input type="url" id="app-url" dir="ltr" placeholder="https://play.google.com/store/apps/details?id=..." />
+              </div>
+            </div>
+          </div>
+
+          <!-- Calendar -->
+          <div class="content-form" id="calendar-form">
+            <div class="control-group">
+              <h3><i class="fas fa-calendar-days"></i> حدث في التقويم</h3>
+              <div class="form-row">
+                <label for="calendar-title">عنوان الحدث:</label>
+                <input type="text" id="calendar-title" placeholder="عنوان الحدث" />
+              </div>
+              <div class="form-row">
+                <label class="checkbox-container" for="calendar-allday">
+                  <input type="checkbox" id="calendar-allday" />
+                  <span>حدث طوال اليوم</span>
+                </label>
+              </div>
+              <div class="form-row">
+                <label for="calendar-start">البداية:</label>
+                <input type="datetime-local" id="calendar-start" dir="ltr" />
+              </div>
+              <div class="form-row">
+                <label for="calendar-end">النهاية:</label>
+                <input type="datetime-local" id="calendar-end" dir="ltr" />
+              </div>
+              <div class="form-row">
+                <label for="calendar-location">المكان:</label>
+                <input type="text" id="calendar-location" placeholder="مكان الحدث" />
+              </div>
+              <div class="form-row">
+                <label for="calendar-description">الوصف:</label>
+                <textarea id="calendar-description" placeholder="وصف الحدث..." rows="3"></textarea>
+              </div>
+              <div class="form-row">
+                <label for="calendar-format">صيغة الكود:</label>
+                <select id="calendar-format">
+                  <option value="google">رابط تقويم Google (يفتح في المتصفح)</option>
+                  <option value="ical">حدث مباشر iCal (يُضاف للتقويم مباشرة)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Design -->
+        <div class="control-group design-panel">
+          <h3><i class="fas fa-ruler-combined"></i> تصميم الكود</h3>
+          <div class="form-row">
+            <label for="size">حجم الكود:</label>
+            <input type="range" id="size" min="200" max="1000" step="10" value="400" />
+            <output class="range-output" id="sizeOutput" for="size">400px</output>
+          </div>
+          <div class="form-row">
+            <label for="margin">الهامش:</label>
+            <input type="range" id="margin" min="0" max="50" value="10" />
+            <output class="range-output" id="marginOutput" for="margin">10px</output>
+          </div>
+          <div class="form-row">
+            <label for="caption">النص التوضيحي:</label>
+            <input type="text" id="caption" placeholder="نص أسفل الكود (اختياري) — يُضاف للصورة المحمّلة" />
+          </div>
+        </div>
+
+        <!-- Colors -->
+        <div class="control-group design-panel">
+          <h3><i class="fas fa-palette"></i> الألوان</h3>
+          <div class="color-grid">
+            <label class="color-item" for="color">
+              <input type="color" id="color" value="#1D3F8B" />
+              <span>لون النقاط</span>
+            </label>
+            <label class="color-item" for="eyeOuterColor">
+              <input type="color" id="eyeOuterColor" value="#128C7E" />
+              <span>الزوايا الخارجية</span>
+            </label>
+            <label class="color-item" for="eyeInnerColor">
+              <input type="color" id="eyeInnerColor" value="#1D3F8B" />
+              <span>وسط الزوايا</span>
+            </label>
+            <label class="color-item" for="bgColor">
+              <input type="color" id="bgColor" value="#ffffff" />
+              <span>الخلفية</span>
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="checkbox-container" for="transparentBg">
+              <input type="checkbox" id="transparentBg" />
+              <span>خلفية شفافة</span>
+            </label>
+          </div>
+          <p class="hint"><i class="fas fa-lightbulb"></i> للحصول على أفضل قراءة: نقاط غامقة على خلفية فاتحة.</p>
+        </div>
+
+        <!-- Shapes -->
+        <div class="control-group design-panel">
+          <h3><i class="fas fa-shapes"></i> الأشكال</h3>
+          <div class="form-row">
+            <label for="dotStyle">شكل النقاط:</label>
+            <select id="dotStyle">
+              <option value="rounded">مستديرة الأطراف</option>
+              <option value="dots">نقاط دائرية</option>
+              <option value="square">مربعات</option>
+              <option value="extra-rounded">دائري جداً</option>
+              <option value="classy">كلاسيكي</option>
+              <option value="classy-rounded">كلاسيكي دائري</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="eyeOuterStyle">الزوايا الخارجية:</label>
+            <select id="eyeOuterStyle">
+              <option value="extra-rounded">دائرية جداً</option>
+              <option value="square">مربعة</option>
+              <option value="dot">دائرة</option>
+              <option value="rounded">مستديرة الأطراف</option>
+              <option value="classy">كلاسيكية</option>
+              <option value="classy-rounded">كلاسيكية دائرية</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="eyeInnerStyle">وسط الزوايا:</label>
+            <select id="eyeInnerStyle">
+              <option value="dot">دائرة</option>
+              <option value="square">مربعة</option>
+              <option value="rounded">مستديرة الأطراف</option>
+              <option value="extra-rounded">دائرية جداً</option>
+              <option value="classy">كلاسيكية</option>
+              <option value="classy-rounded">كلاسيكية دائرية</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Logo -->
+        <div class="control-group design-panel">
+          <h3><i class="fas fa-image"></i> الشعار</h3>
+          <div class="form-row">
+            <label for="logoUploader">رفع شعار مخصص:</label>
+            <input type="file" id="logoUploader" accept="image/*">
+          </div>
+          <div class="form-row">
+            <label for="logoSize">حجم الشعار:</label>
+            <input type="range" id="logoSize" min="0.1" max="0.35" step="0.05" value="0.25" />
+            <output class="range-output" id="logoSizeOutput" for="logoSize">25%</output>
+          </div>
+          <div class="form-row">
+            <label for="logoMargin">هامش الشعار:</label>
+            <input type="range" id="logoMargin" min="0" max="20" value="6" />
+            <output class="range-output" id="logoMarginOutput" for="logoMargin">6px</output>
+          </div>
+
+          <div class="logo-library-header">
+            <strong><i class="fas fa-star"></i> مكتبة الأيقونات (<span id="logo-count">0</span> أيقونة):</strong>
+            <button type="button" class="btn-chip active" id="remove-logo-btn">
+              <i class="fas fa-ban"></i> بدون شعار
+            </button>
+          </div>
+          <div class="logo-library" id="logo-library" role="group" aria-label="مكتبة الأيقونات"></div>
+        </div>
+
+        <!-- Themes -->
+        <div class="control-group">
+          <h3><i class="fas fa-paint-brush"></i> الثيمات الجاهزة</h3>
+          <div class="theme-buttons">
+            <button type="button" class="theme-btn default" data-theme="default"><i class="fas fa-star"></i> افتراضي</button>
+            <button type="button" class="theme-btn whatsapp" data-theme="whatsapp"><i class="fab fa-whatsapp"></i> واتساب</button>
+            <button type="button" class="theme-btn gold" data-theme="gold"><i class="fas fa-crown"></i> ذهبي</button>
+            <button type="button" class="theme-btn minimal" data-theme="minimal"><i class="fas fa-minus"></i> بسيط</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preview Panel -->
+      <section class="preview-panel" aria-label="المعاينة">
+        <div class="qr-container">
+          <div id="qr-code"></div>
+          <div class="qr-caption" id="qr-caption"></div>
+        </div>
+
+        <div class="scan-warnings" id="scan-warnings" role="alert" hidden></div>
+
+        <div class="action-buttons">
+          <button type="button" class="btn btn-success" id="download-png-btn" title="Ctrl + D">
+            <i class="fas fa-download"></i> تحميل PNG
+          </button>
+          <button type="button" class="btn btn-success" id="download-svg-btn" title="Ctrl + Shift + D">
+            <i class="fas fa-vector-square"></i> تحميل SVG
+          </button>
+          <button type="button" class="btn btn-primary" id="copy-btn">
+            <i class="fas fa-copy"></i> نسخ
+          </button>
+        </div>
+
+        <div class="content-preview">
+          <h4><i class="fas fa-eye"></i> معاينة المحتوى</h4>
+          <div class="preview-content" id="preview-content">جاري التحميل...</div>
+        </div>
+
+        <button type="button" class="btn btn-link" id="reset-btn">
+          <i class="fas fa-rotate-left"></i> إعادة ضبط التصميم
+        </button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <i class="fas fa-lock"></i> يتم إنشاء الأكواد بالكامل داخل متصفحك — لا تُرسل أي بيانات إلى خادم.
+    </footer>
+  </div>
+
+  <script src="qr-content-types.js"></script>
+  <script src="qr-generator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
